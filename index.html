@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Korakari - Handmade Kolhapuri Chappals & Traditional Footwear</title>
+    <meta name="description" content="Shop authentic handmade Kolhapuri chappals, Punjabi jutties, and traditional Indian footwear. Genuine leather, artisanal designs, worldwide delivery." />
+    <meta name="author" content="Korakari Timeless Fashion" />
+    <meta name="keywords" content="Kolhapuri chappal, handmade footwear, Punjabi jutti, Indian sandals, leather chappals, traditional footwear" />
+
+    <meta property="og:title" content="Korakari - Handmade Kolhapuri Chappals & Traditional Footwear" />
+    <meta property="og:description" content="Shop authentic handmade Kolhapuri chappals, Punjabi jutties, and traditional Indian footwear." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://cgahzcwiqcblmkwblqaj.supabase.co/storage/v1/object/public/autosite%20data/Symmetrical%20Red%20Emblem%20on%20White%20Background.png" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@Korakari" />
+    <meta name="twitter:image" content="https://cgahzcwiqcblmkwblqaj.supabase.co/storage/v1/object/public/autosite%20data/Symmetrical%20Red%20Emblem%20on%20White%20Background.png" />
+
+    <style>
+  /* Floating Button */
+  #chatbot-toggle {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #203354;
+    border-radius: 50%;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.2);
+    z-index: 9999;
+    transition: transform 0.3s ease;
+  }
+
+  #chatbot-toggle img {
+    width: 30px;
+    height: 30px;
+    transition: transform 0.3s ease;
+  }
+
+  /* Chatbot Frame */
+  #chatbot-frame {
+    position: fixed;
+    bottom: 30px;
+    right: 80px;
+    width: 390px;
+    height: 616px;
+    border-radius: 16px;
+    border: none;
+    box-shadow: 0px 6px 18px rgba(0, 0, 0, 0.25);
+    display: none;
+    z-index: 9998;
+    transition: all 0.4s ease-in-out;
+
+    /* REMOVED clip-path that was cutting off the footer */
+    /* upper ,  ,  , .*/
+    clip-path: inset(10px 5.5px 9px 5.5px round 16px);
+  }
+
+  /* Open State */
+  #chatbot-frame.open {
+    display: flex;
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    #chatbot-frame {
+      width: 89%;
+      height: 80vh; /* Increased height slightly to ensure footer is visible */
+      right: 7.5%;
+      bottom: 80px;
+      max-height: 610px;
+      border-radius: 16px;
+    }
+
+    #chatbot-toggle {
+      bottom: 15px;
+      right: 15px;
+      width: 50px;
+      height: 50px;
+    }
+
+    #chatbot-toggle img {
+      width: 25px;
+      height: 25px;
+    }
+  }
+</style>
+
+<!-- Floating Button -->
+<div id="chatbot-toggle">
+ <img
+  id="chatbot-icon"
+  width="30"
+  height="30"
+  src="https://cgahzcwiqcblmkwblqaj.supabase.co/storage/v1/object/public/cellular-text-pdf/autosite%20whitelogo.webp"
+  alt="Chat"
+/>
+
+</div>
+
+<!-- Chatbot Iframe -->
+<!-- <iframe id="chatbot-frame" src="https://honey-chatbot.vercel.app/" allow="microphone; camera; autoplay; clipboard-read; clipboard-write"></iframe> -->
+<iframe id="chatbot-frame" src="https://konakari-chabot.vercel.app/" allow="microphone; camera; autoplay; clipboard-read; clipboard-write"></iframe>
+
+<script>
+  const toggleBtn = document.getElementById("chatbot-toggle");
+  const chatbotFrame = document.getElementById("chatbot-frame");
+  const chatbotIcon = document.getElementById("chatbot-icon");
+
+  let isOpen = false;
+
+  // Function to handle mobile-specific behavior
+  function isMobileDevice() {
+    return window.innerWidth <= 768;
+  }
+
+  // Handle orientation change on mobile
+  window.addEventListener('orientationchange', () => {
+    if (isMobileDevice() && isOpen) {
+      setTimeout(() => {
+        // Adjust chatbot position after orientation change
+        chatbotFrame.style.height = window.innerHeight * 0.8 + 'px';
+      }, 500);
+    }
+  });
+
+  // Prevent body scroll when chatbot is open on mobile
+  function toggleBodyScroll(disable) {
+    if (isMobileDevice()) {
+      document.body.style.overflow = disable ? 'hidden' : '';
+    }
+  }
+
+  // Function to open chatbot
+  function openChatbot() {
+    isOpen = true;
+    chatbotFrame.classList.add("open");
+    chatbotIcon.src = "https://img.icons8.com/ios-filled/50/ffffff/chevron-down.png";
+    toggleBodyScroll(true);
+    
+    // Add mobile close functionality - click outside to close
+    if (isMobileDevice()) {
+      setTimeout(() => {
+        document.addEventListener('click', handleOutsideClick);
+      }, 100);
+    }
+  }
+
+  // Function to close chatbot
+  function closeChatbot() {
+    isOpen = false;
+    chatbotFrame.classList.remove("open");
+    chatbotIcon.src = "https://cgahzcwiqcblmkwblqaj.supabase.co/storage/v1/object/public/cellular-text-pdf/autosite%20whitelogo.webp";
+    toggleBodyScroll(false);
+    document.removeEventListener('click', handleOutsideClick);
+  }
+
+  // Toggle button event listener
+  toggleBtn.addEventListener("click", () => {
+    if (isOpen) {
+      closeChatbot();
+    } else {
+      openChatbot();
+    }
+  });
+
+  // Close chatbot when clicking outside on mobile
+  function handleOutsideClick(event) {
+    if (!chatbotFrame.contains(event.target) && !toggleBtn.contains(event.target)) {
+      closeChatbot();
+    }
+  }
+
+  // Handle escape key to close chatbot
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen) {
+      closeChatbot();
+    }
+  });
+</script>
+
+  </head>
+
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
